@@ -1,18 +1,15 @@
-# Discorbitsonic
-
-Discorbitsonic es un bot avanzado para Discord, diseñado para ofrecer funcionalidades de administración, utilidades, logs premium, integración con YouTube Live y más. Está desarrollado en Node.js usando la librería [discord.js](https://discord.js.org/).
+Discorbitsonic ahora funciona con un stack 100% Python usando [discord.py](https://discordpy.readthedocs.io/). El bot sigue
+ofreciendo utilidades de moderación, monitoreo básico y comandos divertidos en un formato sencillo de desplegar.
 
 ## Características principales
-- **Comandos de administración y utilidades** (roles, mensajes, embeds, ayuda, etc.)
-- **Logs premium** (webhook configurable para eventos importantes)
-- **Monitor de caídas de internet** (avisa en un canal cuando el bot pierde y recupera conexión)
-- **Integración con YouTube Live** (monitoriza transmisiones en vivo)
-- **Sistema modular de comandos y eventos**
+- **Comandos slash de utilidad**: ping, 8ball, dado, avatar, banner, mensajes anónimos y más.
+- **Herramientas de administración**: añadir roles, recrear canales, enviar DMs y activar modo mantenimiento.
+- **Logs básicos**: registra uso de comandos y mensajes directos en el canal configurado.
+- **Monitor de red**: notifica cuando el bot pierde y recupera conexión a internet.
 
 ## Requisitos
-- Node.js 18+
-- Un bot de Discord y su token
-- (Opcional) Webhook para logs premium
+- Python 3.10+
+- Un bot de Discord y su token (`DISCORD_TOKEN` o `BOT_TOKEN`)
 
 ## Instalación
 1. Clona este repositorio:
@@ -20,52 +17,36 @@ Discorbitsonic es un bot avanzado para Discord, diseñado para ofrecer funcional
    git clone https://github.com/tuusuario/Discorbitsonic.git
    cd Discorbitsonic
    ```
-2. Instala las dependencias:
+2. Crea un entorno virtual e instala dependencias:
    ```sh
-   npm install
+   python -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
    ```
-3. Crea un archivo `.env` en la raíz con el siguiente contenido:
+3. Crea un archivo `.env` en la raíz con tu token:
    ```env
    DISCORD_TOKEN=tu_token_de_discord
-   LOGS_WEBHOOK_URL=tu_webhook_url (opcional)
    ```
-4. Configura `config.json` según tus necesidades (por ejemplo, el ID del canal de logs):
-   ```json
-   {
-     "LOG_CHANNEL_ID": "ID_DEL_CANAL_DE_LOGS"
-   }
-   ```
+4. Ajusta `config.json` con los IDs de tu servidor y canal de logs.
 5. Inicia el bot:
    ```sh
-   node index.js
+   python bot.py
    ```
 
 ## Estructura del proyecto
-- `index.js`: Punto de entrada principal del bot.
-- `commands/`: Comandos disponibles (slash y prefijo).
-- `handlers/`: Manejadores de eventos de Discord.
-- `utils/`: Utilidades y sistemas de logs.
-- `ui/`: Componentes de interfaz (embeds, etc.).
-- `youtube/`: Integración con YouTube Live.
-- `config.json`: Configuración general.
+- `bot.py`: Punto de entrada principal con los comandos y eventos.
+- `discorbitsonic/`: Utilidades compartidas (configuración, logs, helpers).
+- `config.json`: Configuración del servidor objetivo, canal de logs y opciones opcionales.
 
 ## Comandos principales
-- **Slash commands**: Se cargan automáticamente desde la carpeta `commands/`.
-- **Prefijo**: `!`
-  - `!updgit`: Actualiza el bot desde Git y muestra el resultado en un embed.
-  - `!setpremiumlogs`: Configura los logs premium en el servidor.
+- **Utilidad**: `/ping`, `/8ball`, `/dado`, `/avatar`, `/banner`, `/trollear`, `/fakeban`, `/help`.
+- **Administración**: `/addrole`, `/msg`, `/mdsg`, `/maintenance`, `/nuke`, `/update`, `/updgit`.
 
-## Monitor de caídas de internet
-El bot detecta automáticamente cuando pierde conexión a internet y notifica en el canal configurado cuánto tiempo estuvo caído.
-
-## Logs premium
-Puedes configurar un webhook para recibir logs avanzados de eventos importantes del servidor.
-
-## Integración con YouTube Live
-El bot monitoriza transmisiones en vivo de YouTube y puede enviar notificaciones a Discord.
+## Monitor de red
+El bot revisa la conectividad cada pocos segundos y envía un log cuando se pierde y recupera conexión.
 
 ## Contribuir
-¡Las contribuciones son bienvenidas! Abre un issue o pull request para sugerencias o mejoras.
+Las contribuciones son bienvenidas. Abre un issue o pull request con ideas o mejoras.
 
 ## Licencia
 MIT
